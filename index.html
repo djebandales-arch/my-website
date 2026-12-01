@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Personal Information</title>
+  <style>
+    body { font-family: "Times New Roman", serif; max-width: 700px; margin: 40px auto; padding: 0 16px; background: #fff; color: #222; }
+    body.dark { background: #1e1e1e; color: #eee; }
+
+    h1 { color: #2e7d32; }
+    h2 { color: #77DD77; }
+    body.dark h1 { color: #81c784; }
+
+    .banner { width: 100%; height: 220px; object-fit: cover; border-radius: 8px; display: block; margin-bottom: 16px; }
+
+    button { padding: 8px 14px; margin: 6px 6px 6px 0; cursor: pointer; border-radius: 6px; border: 1px solid #888; }
+
+    #contact { display: none; margin-top: 10px; padding: 10px; border: 1px dashed #888; }
+
+    li { cursor: pointer; }
+    li.done { text-decoration: line-through; opacity: 0.6; }
+
+    .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+    .gallery img { width: 100%; height: 160px; object-fit: cover; border-radius: 8px; cursor: pointer; }
+
+    #popup { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.85); justify-content: center; align-items: center; cursor: pointer; }
+    #popup img { max-width: 90%; max-height: 90%; border-radius: 8px; }
+  </style>
+</head>
+<body>
+  <img src="photo1.jpg" alt="Banner photo" class="banner">
+
+  <h1>-------WELCOME TO MY WEBPAGE------</h1>
+  <h2>I am Djenelle S. Bandales</h2>
+  <h3>-----ABOUT ME-----</h3>
+  <p>I am Djenelle, but my friends call me "Dj." I love the color green, and my favorite flowers are daisies because of their simplicity and purity. I love baking and cooking because they give me a sense of peace. The most random things about me are that I love sweets, peppers, white chocolate, boots, and butterflies. I also love listening to R&B songs, Cigarettes After Sex, Taylor Swift, and yearning songs. :) I am a spontaneous person, and I love going on little side quests! <3</p>
+
+  <button onclick="document.body.classList.toggle('dark')">Dark mode</button>
+  <button onclick="toggleContact()">Show / hide contact</button>
+  <button onclick="setColor('green')">Click to see my favorite color!</button>
+  <button onclick="setColor('white')">Click if you want the website to be white again!</button>
+
+  <div id="contact">Email: djenellebandales@gmail.com &nbsp; Facebook: Djenelle Bandales</div>
+
+  <h2>My Hobbies Are the Following (Cross out if we have the same hobby!):</h2>
+  <ul id="hobbies">
+    <li>Listening to Music</li>
+    <li>Baking</li>
+    <li>Cooking</li>
+    <li>Sleeping</li>
+    <li>Eating Sweets</li>
+    <li>Reading a book</li>
+  </ul>
+
+  <h3>My Favorites Are the Following (Cross out if we have the same favorites!):</h3>
+  <ul id="favorites">
+    <li>Color Green</li>
+    <li>Pastel Colors</li>
+    <li>Nature</li>
+    <li>Cookies</li>
+    <li>Yema Cake</li>
+    <li>Sweaters</li>
+  </ul>
+
+  <h2>----ENTER YOUR NAME :)----</h2>
+  <input id="visitor" placeholder="Your name">
+  <button onclick="greet()">Greet me</button>
+  <p id="greeting"></p>
+
+  <h2>My Photos (click to enlarge)</h2>
+  <div class="gallery">
+    <img src="photo1.jpg" alt="My Aesthetics" onclick="openPhoto(this)">
+    <img src="photo2.jpg" alt="My Favorite Flowers" onclick="openPhoto(this)">
+    <img src="photo3.jpg" alt="Cats" onclick="openPhoto(this)">
+  </div>
+
+  <div id="popup" onclick="closePhoto()">
+    <img id="popup-img" src="" alt="Enlarged photo">
+  </div>
+
+  <script>
+    function setColor(color) {
+      document.body.style.background = color;
+    }
+
+    function toggleContact() {
+      const box = document.getElementById('contact');
+      box.style.display = box.style.display === 'block' ? 'none' : 'block';
+    }
+
+    function greet() {
+      const name = document.getElementById('visitor').value || 'friend';
+      document.getElementById('greeting').textContent = 'Hello, ' + name + '!';
+    }
+
+    document.querySelectorAll('#hobbies li, #favorites li').forEach(function (item) {
+      item.addEventListener('click', function () {
+        item.classList.toggle('done');
+      });
+    });
+
+    function openPhoto(img) {
+      document.getElementById('popup-img').src = img.src;
+      document.getElementById('popup').style.display = 'flex';
+    }
+
+    function closePhoto() {
+      document.getElementById('popup').style.display = 'none';
+    }
+  </script>
+</body>
+</html>
